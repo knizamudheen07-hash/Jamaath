@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only the collections this app uses are readable/writable.
+    match /{col}/{doc} {
+      allow read, write: if col in ['students','ticks','winners','settings',
+                                    'g_students','g_ticks','g_winners','g_settings',
+                                    'parents','g_parents'];
+    }
+  }
+}
