@@ -215,7 +215,7 @@ $("renS").onclick=async()=>{const id=$("asel").value,n=$("ren").value.trim();if(
 $("saveT").onclick=async()=>{const t=NM.map((x,i)=>$("ti"+i).value);try{await P("settings/times").set({t});alert("Saved")}catch(e){alert("Failed")}};
 setInterval(()=>{if(me)renderStudent()},30000);
 /* ===== PASTE YOUR FIREBASE CONFIG HERE (see README) ===== */
-const firebaseConfig={apiKey:"PASTE_HERE",authDomain:"PASTE_HERE",projectId:"PASTE_HERE",appId:"PASTE_HERE"};
+const firebaseConfig={apiKey:"AIzaSyANWySqwx9zkcsCrKwWu2FUGY6i6A6gm4w",authDomain:"jamaath-770b0.firebaseapp.com",projectId:"jamaath-770b0",appId:"1:252893178621:web:c733893e10321cce056c94"};
 /* ========================================================= */
 let unsubs=[];
 function stop(){unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[]}
