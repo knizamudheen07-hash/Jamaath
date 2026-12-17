@@ -35,6 +35,16 @@ td.c1{background:var(--g2);color:var(--g);font-weight:700}td.c2{background:var(-
 tr.today td:first-child{background:var(--g);color:#fff;font-weight:700}
 .leg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}textarea{width:100%;min-height:90px;box-sizing:border-box}
 .hide{display:none}
+header{position:relative}
+#mbtn{position:absolute;left:12px;top:calc(14px + env(safe-area-inset-top,0px));width:42px;height:42px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.55);border-radius:10px;padding:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+#mbtn.hide{display:none}#mbtn span{display:block;width:20px;height:2.5px;background:#fff;border-radius:2px}
+#menu{left:12px;right:auto;top:calc(62px + env(safe-area-inset-top,0px))}
+#topwin{background:#e8f0fb;border-bottom:1px solid var(--bd);padding:8px 14px;text-align:center;font-size:.8rem}#topwin b{color:var(--g)}
+.mod{position:fixed;inset:0;z-index:90;background:rgba(10,30,70,.55);display:flex;align-items:center;justify-content:center;padding:20px}.mod.hide{display:none}
+.mod .bx{max-height:90vh;overflow:auto;background:#fff;border-radius:16px;max-width:380px;width:100%;padding:20px;text-align:center;border:3px solid var(--g)}
+.menu{position:absolute;right:0;top:38px;background:#fff;border:1px solid var(--bd);border-radius:10px;box-shadow:0 4px 14px rgba(20,40,80,.18);z-index:20;min-width:150px;overflow:hidden}.menu.hide{display:none}
+.menu button{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:11px 16px;background:#fff}
+.lb{position:relative;width:42px;height:42px;padding:0;font-weight:600}.lb.on{background:#e6f6ec;border-color:#1a9b53;color:#1a9b53;font-size:1.35rem}.lb .ln{position:absolute;top:2px;left:5px;font-size:.58rem;font-weight:600}
 .fld{margin:9px 0}.fld label{display:block;font-size:.78rem;color:var(--mut);margin-bottom:3px}.fld input,.fld select{width:100%;box-sizing:border-box}
 a.lnk{display:inline-block;padding:4px 9px;border:1px solid var(--g);border-radius:8px;color:var(--g);text-decoration:none;font-weight:600;font-size:.75rem}
 #pledge{position:fixed;inset:0;z-index:100;background:#fff;overflow:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px))}
@@ -42,6 +52,7 @@ a.lnk{display:inline-block;padding:4px 9px;border:1px solid var(--g);border-radi
 #pledge label{display:flex;gap:10px;align-items:flex-start;margin:14px 0;padding:12px;border:1px solid var(--g);border-radius:10px;background:var(--g2);font-size:.84rem;cursor:pointer}
 #pledge input{margin-top:3px;width:18px;height:18px;padding:0}footer{text-align:center;color:var(--mut);font-size:.7rem;padding:10px}
 </style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1558b0"><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script></head><body>
+<div id="winpop" class="mod hide"><div class="bx"><div style="font-size:1.1rem;font-weight:800;color:var(--g)">🏆 Today's Winners</div><div class="mut" style="margin:2px 0 6px">Overall count so far</div><div id="winbody"></div><button class="p" id="winx" style="width:100%;margin-top:14px">Continue</button></div></div>
 <div id="pledge"><div class="in">
  <div style="border:5px double var(--g);border-radius:16px;padding:22px 12px;text-align:center;margin-bottom:10px;background:var(--g2)"><div style="font-size:1.7rem;font-weight:800;color:var(--g);line-height:1.2">Raulathul Uloom Madrassa</div><div style="font-size:1.2rem;font-weight:700;color:var(--g);letter-spacing:.25em;text-transform:uppercase;margin-top:6px">Thuruthi</div><div style="margin-top:8px;font-size:.95rem;color:var(--g)">റൗളത്തുൽ ഉലൂം മദ്രസ, തുരുത്തി</div></div>
  <h2 style="text-align:center;font-size:1.05rem;color:var(--g)">Declaration by Parents / Guardians</h2>
@@ -53,7 +64,7 @@ a.lnk{display:inline-block;padding:4px 9px;border:1px solid var(--g);border-radi
  <label><input type="checkbox" id="pchk"><span>I will do this correctly and honestly.<br>ഞാൻ ഇത് കൃത്യമായും സത്യസന്ധമായും ചെയ്യും.</span></label>
  <button class="p" id="pgo" disabled style="width:100%">Continue</button>
 </div></div>
-<header><small>Raulathul Uloom Madrassa</small><h1 id="ttl">Jamaat Prayer Record</h1></header>
+<header><button id="mbtn" class="hide" aria-label="Menu"><span></span><span></span><span></span></button><div id="menu" class="menu hide"><button id="mHome">Home</button><button id="mRev">Revision</button><button id="mOut">Log out</button></div><small>Raulathul Uloom Madrassa</small><h1 id="ttl">Jamaat Prayer Record</h1></header><div id="topwin" class="hide"></div>
 <main>
 <div id="app"><div class="tabs"><button id="tS" class="on">Student Portal</button><button id="tA">Admin Portal</button></div>
 <div id="msg" class="mut">Loading…</div>
@@ -62,6 +73,7 @@ a.lnk{display:inline-block;padding:4px 9px;border:1px solid var(--g);border-radi
  <div class="card hide" id="reg"><h2>First-time registration</h2><div class="mut">Please fill in these details once to continue.</div>
   <div class="fld"><label>Parent's name</label><input id="rp"></div>
   <div class="fld"><label>Child's name</label><select id="rc"></select></div>
+  <div class="fld"><label>Class</label><select id="rcl"><option value="">Select class</option><option value="7">7th Standard</option><option value="9">9th Standard</option></select></div>
   <div class="fld"><label>Phone number</label><input id="rph" inputmode="tel" placeholder="e.g. 9XXXXXXXXX"></div>
   <div class="fld"><label>Place</label><input id="rpl"></div>
   <button class="p" id="rgo">Register &amp; Continue</button><div id="rerr" class="mut" style="margin-top:6px"></div></div>
@@ -71,11 +83,14 @@ a.lnk{display:inline-block;padding:4px 9px;border:1px solid var(--g);border-radi
   <button class="p" id="go" style="width:100%;margin-top:4px">Login</button>
   <div id="lerr" class="mut" style="margin-top:8px"></div></div>
  <div id="mine" class="hide">
-  <div style="background:linear-gradient(135deg,#1558b0,#3b87e6);color:#fff;border-radius:14px;padding:14px;margin-bottom:14px;display:flex;align-items:center;gap:12px"><div id="hav" style="flex:none;width:58px;height:58px"></div><div style="flex:1;min-width:0"><div style="font-size:.82rem;opacity:.95">Assalamu Alaikum,</div><div id="hname" style="font-size:1.25rem;font-weight:700;margin-top:2px;overflow-wrap:anywhere"></div></div><div style="flex:none;max-width:34%;text-align:right;border-left:2px solid rgba(255,255,255,.55);padding-left:10px;font-weight:800;font-size:.8rem;line-height:1.3">Raulathul Uloom Madrassa</div></div>
+  <div style="background:linear-gradient(135deg,#1558b0,#3b87e6);color:#fff;border-radius:14px;padding:14px;margin-bottom:14px;display:flex;align-items:center;gap:12px"><div id="hav" style="flex:none;width:58px;height:58px"></div><div style="flex:1;min-width:0"><div style="font-size:.82rem;opacity:.95">Assalamu Alaikum,</div><div id="hname" style="font-size:1.25rem;font-weight:700;margin-top:2px;overflow-wrap:anywhere"></div><div id="hcls" style="font-size:.78rem;opacity:.95;margin-top:1px"></div></div><div style="flex:none;max-width:34%;text-align:right;border-left:2px solid rgba(255,255,255,.55);padding-left:10px;font-weight:800;font-size:.8rem;line-height:1.3">Raulathul Uloom Madrassa</div></div>
+  <div id="homeView">
   <div class="card"><div class="row"><b id="who" style="font-size:.95rem"></b><span style="flex:1"></span><button id="out">Log out</button></div>
    <div class="mut" id="clock"></div><h2 style="margin-top:12px">Today's Prayers</h2><div id="now"></div>
    <p class="mut" style="margin:6px 0 0">You can record any of today's prayers at any time during the day, but only for today. Only the admin can change a recorded entry.</p></div>
   <div id="win"></div><div class="card"><h2 id="mon"></h2><div class="stats" id="stats"></div><div class="scroll"><table id="grid"></table></div><div class="leg" id="leg"></div></div>
+  </div>
+  <div id="revView" class="hide"><div class="card"><h2>Revision</h2><div class="mut" id="revinfo" style="margin-bottom:6px"></div><div id="revbody"></div></div></div>
  </div>
 </section>
 
@@ -86,9 +101,11 @@ a.lnk{display:inline-block;padding:4px 9px;border:1px solid var(--g);border-radi
   <div id="aerr" class="mut" style="margin-top:8px"></div></div>
  <div id="admIn" class="hide">
   <div class="card"><h2>Monthly Summary</h2><div class="row"><select id="amon"></select><button class="p" id="pdf">Download PDF</button></div><div class="scroll" id="sum"></div></div>
-  <div class="card"><h2>Student Record</h2><div class="row"><select id="asel"></select></div><div class="row" style="margin-top:8px"><input id="ren" placeholder="Student name" style="flex:1;min-width:140px"><button class="p" id="renS">Save name</button><button id="delS">Remove student</button></div><div class="leg" id="aleg"></div>
+  <div class="card"><h2>Student Record</h2><div class="row"><select id="asel"></select></div><div class="row" style="margin-top:8px"><input id="ren" placeholder="Student name" style="flex:1;min-width:140px"><select id="acl"><option value="">Class: not set</option><option value="7">7th Standard</option><option value="9">9th Standard</option></select><button class="p" id="renS">Save</button><button id="delS">Remove student</button></div><div class="leg" id="aleg"></div>
    <div class="scroll"><table id="agrid"></table></div><div class="mut"><span id="cyc"></span> (Admin only)</div></div>
-  <div class="card"><h2>Add Students</h2><div class="mut">One name per line. Names keep the order you type them. Add boys and girls in their own boxes.</div><label class="mut">Boys</label><textarea id="nb" placeholder="Boys' names"></textarea><label class="mut">Girls</label><textarea id="ng" placeholder="Girls' names"></textarea><div style="margin-top:8px"><button class="p" id="addS">Add</button></div></div>
+  <div class="card"><h2>Edit by Date</h2><div class="row"><input type="date" id="edate"></div><div class="mut" style="margin:6px 0">Pick any past or present date, then tap a cell to cycle that entry.</div><div class="mut" id="dleg" style="margin-bottom:6px"></div><div class="scroll"><table id="dtab"></table></div></div>
+  <div class="card"><h2>Revision Progress</h2><div class="scroll"><table id="rtab"></table></div></div>
+  <div class="card"><h2>Add Students</h2><div class="mut">One name per line. Names keep the order you type them. Add boys and girls in their own boxes.</div><label class="mut">Boys</label><textarea id="nb" placeholder="Boys' names"></textarea><label class="mut">Girls</label><textarea id="ng" placeholder="Girls' names"></textarea><div class="row" style="margin-top:8px"><select id="acls"><option value="">Class: not set</option><option value="7">7th Standard</option><option value="9">9th Standard</option></select><button class="p" id="addS">Add</button></div></div>
   <div class="card"><h2>Prayer Times</h2><div class="row" id="times"></div><div class="mut">Prayer times shown to students for reference. Students can tick any of today's prayers at any time.</div><button class="p" id="saveT" style="margin-top:8px">Save</button></div>
   <div class="card"><h2>Parents &amp; Contacts</h2><div class="scroll"><table id="ptab"></table></div>
    <div class="row" style="margin-top:10px"><select id="psel"></select></div>
@@ -110,7 +127,7 @@ const BR="points (Jamaat 10, In Mosque 5, At Home 3)",GR="score % (points: Jamaa
 /* ===== PASTE YOUR FIREBASE CONFIG HERE (see README) ===== */
 const firebaseConfig={apiKey:"AIzaSyANWySqwx9zkcsCrKwWu2FUGY6i6A6gm4w",authDomain:"jamaath-770b0.firebaseapp.com",projectId:"jamaath-770b0",appId:"1:252893178621:web:c733893e10321cce056c94"};
 /* ========================================================= */
-let db,dl,vm="",winners={},parentsM={},regd=false,adminOK=false,auth={pin:"1234",admin:"admin123"},students=[],ticks={},times=["04:55","12:20","15:40","18:25","19:45"],me=null;
+let db,dl,revM={},view="home",vm="",winners={},parentsM={},regd=false,adminOK=false,auth={pin:"1234",admin:"admin123"},students=[],ticks={},times=["04:55","12:20","15:40","18:25","19:45"],me=null;
 const C=n=>db.collection(n),P=n=>db.doc(n);
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0"),now=()=>new Date();
 const dkey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -120,7 +137,10 @@ const isG=s=>{const x=typeof s==="string"?students.find(q=>q.id===s):s;return !!
 const Vs=s=>isG(s)?VG:VB;
 const TH=(g,n)=>g?"<th>Jamaat</th><th>Prayed</th><th>No Prayer</th><th>Points</th><th>Score %</th>":"<th>Jamaat</th><th>In Mosque</th><th>At Home</th><th>Points</th>";
 const TD=(g,c,n)=>g?"<td>"+c[1]+"</td><td>"+c[2]+"</td><td>"+c[3]+"</td><td><b>"+gpts(c)+"</b></td><td>"+pc(c,n)+"%</td>":"<td>"+c[1]+"</td><td>"+c[2]+"</td><td>"+c[3]+"</td><td><b>"+pts(c)+"</b></td>";
-const wid=(g,M)=>(g?"G_":"B_")+M;
+const wid=(c,g,M)=>c+(g?"G":"B")+"_"+M;
+const gl=(c,g)=>(c?c+"th ":"Class not set — ")+(g?"Girls":"Boys");
+const inG=(s,c,g)=>(s.cls||0)===c&&isG(s)===g;
+const GRPS=()=>{const a=[];[7,9,0].forEach(c=>[false,true].forEach(g=>{if(c||students.some(s=>inG(s,c,g)))a.push([c,g])}));return a};
 function curPrayer(){const t=now(),m=t.getHours()*60+t.getMinutes();let c=-1;times.forEach((s,i)=>{if(m>=mins(s))c=i});return c}
 function rec(sid,k){return((ticks[sid+"_"+k]||{}).p||[0,0,0,0,0]).map(v=>v?+v:0)}
 function setMsg(t){$("msg").textContent=t;$("msg").classList.toggle("hide",!t)}
@@ -131,7 +151,25 @@ const leg=g=>{const V=g?VG:VB;return Object.keys(V).map(k=>'<span class="tag v'+
 async function save(sid,k,p){try{await C("ticks").doc(sid+"_"+k).set({sid,m:k.slice(0,7),d:k,p})}catch(e){alert("Could not save.")}}
 function counts(sid,m){m=m||mkey(now());const[y,mo]=m.split("-").map(Number),n=new Date(y,mo,0).getDate(),c=[0,0,0,0];for(let d=1;d<=n;d++)rec(sid,m+"-"+pad(d)).forEach(v=>c[v]++);return{c,n}}
 function grp(){const o=s=>'<option value="'+s.id+'">'+esc(s.name)+"</option>";return'<optgroup label="Boys">'+students.filter(s=>!isG(s)).map(o).join("")+'</optgroup><optgroup label="Girls">'+students.filter(s=>isG(s)).map(o).join("")+"</optgroup>"}
-function rowsFor(M,g){const N=counts("x",M).n;return students.filter(s=>isG(s)===g).map(s=>({s,c:counts(s.id,M).c})).sort((a,b)=>(g?pc(b.c,N)-pc(a.c,N)||gpts(b.c)-gpts(a.c):pts(b.c)-pts(a.c)||b.c[1]-a.c[1])||rord(a.s,b.s))}
+const CUR={7:[["fiqh","Fiqh","ഫിഖ്ഹ്",16],["durus","Durus","ദുറൂസ്",10],["tajweed","Tajweed","തജ്‌വീദ്",12],["lisan","Lisan","ലിസാൻ",10],["tareekh","Tareekh","താരീഖ്",12]],9:[["fiqh","Fiqh","ഫിഖ്ഹ്",17],["lisan","Lisan","ലിസാൻ",12],["durus","Durus","ദുറൂസ്",15],["tareekh","Tareekh","താരീഖ്",22]]};
+function overall(){const m={};let first=null;for(const k in ticks){const t=ticks[k];if(!t||!t.sid)continue;const c=m[t.sid]||(m[t.sid]=[0,0,0,0]);(t.p||[]).forEach(v=>{v=+v;if(v>=1&&v<=3)c[v]++});if(t.d&&(!first||t.d<first))first=t.d}
+ const days=first?Math.max(1,Math.floor((new Date(dkey(now())+"T00:00:00")-new Date(first+"T00:00:00"))/864e5)+1):0;return{m,days}}
+function leaders(only){const{m,days}=overall(),out=[];
+ [[7,false],[7,true],[9,false],[9,true]].filter(x=>!only||x[0]===only).forEach(([c,g])=>{let best=null;students.filter(s=>inG(s,c,g)).forEach(s=>{const cn=m[s.id]||[0,0,0,0],tot=g?gpts(cn):pts(cn);if(!tot)return;const sc=g?Math.round(tot*1000/Math.max(1,(days*5-cn[3])*10))/10:tot;if(!best||sc>best.sc||(sc===best.sc&&cn[1]>best.cn[1]))best={s,sc,cn,tot}});if(best)out.push(Object.assign({c,g},best))});return out}
+function renderTop(){const s0=me?students.find(x=>x.id===me):null,L=s0?(s0.cls?leaders(s0.cls):[]):(adminOK?leaders():[]),el=$("topwin");if(!L.length){el.classList.add("hide");return}
+ el.classList.remove("hide");el.innerHTML="🏆 <b>Today's Winner</b><br>"+L.map(w=>gl(w.c,w.g)+": <b>"+esc(w.s.name)+"</b>").join(" &nbsp;•&nbsp; ")}
+function showWinPop(){const s0=students.find(x=>x.id===me),L=s0&&s0.cls?leaders(s0.cls):[];if(!L.length)return;
+ $("winbody").innerHTML=L.map(w=>'<div style="border:1px solid var(--bd);border-radius:12px;padding:10px;margin:8px 0;background:var(--g2)"><div class="mut">'+gl(w.c,w.g)+'</div><div style="font-size:1.2rem;font-weight:800;color:var(--g)">'+esc(w.s.name)+'</div><div class="mut">'+(w.g?w.sc+"% score ("+w.tot+" points)":w.tot+" points")+"</div></div>").join("");$("winpop").classList.remove("hide")}
+function renderRevision(s){const cls=s.cls,rv=revM[s.id]||{};
+ if(!cls||!CUR[cls]){$("revinfo").textContent="Please select your class to see your revision list.";$("revbody").innerHTML='<div class="row"><button class="p" data-cls="7">7th Standard</button><button class="p" data-cls="9">9th Standard</button></div>';return}
+ $("revinfo").textContent=cls+"th Standard — tap a lesson number after you revise it. Tap again to undo.";
+ $("revbody").innerHTML=CUR[cls].map(([k,en,ml,n])=>{const done=rv[k]||[];let b="";for(let i=1;i<=n;i++)b+='<button class="lb'+(done.includes(i)?" on":"")+'" data-sub="'+k+'" data-n="'+i+'">'+(done.includes(i)?'<span class="ln">'+i+"</span>✓":i)+"</button>";return'<div style="margin:14px 0 6px;font-weight:700;color:var(--g)">'+en+" ("+ml+") — "+done.length+" / "+n+'</div><div class="row" style="gap:6px">'+b+"</div>"}).join("")}
+function renderDateEdit(){const day=$("edate").value||dkey(now()),L=students.slice().sort(rord);
+ $("dtab").innerHTML="<tr><th class=l>Name</th>"+NM.map(x=>"<th>"+x+"</th>").join("")+"</tr>"+(L.map(x=>{const V=Vs(x.id),p=rec(x.id,day);return'<tr><td class=l>'+esc(x.name)+"</td>"+p.map((v,i)=>'<td class="c'+v+'" data-s="'+x.id+'" data-i="'+i+'" style="cursor:pointer">'+(v?V[v][1]:"")+"</td>").join("")+"</tr>"}).join("")||"<tr><td>No students yet.</td></tr>");
+ $("dleg").innerHTML="Boys: "+leg(false)+"<br>Girls: "+leg(true)}
+function renderRevAdmin(){const rows=students.slice().sort(rord).map(x=>{const rv=revM[x.id]||{},cur=CUR[x.cls];if(!cur)return"<tr><td class=l>"+esc(x.name)+"</td><td>-</td><td class=l>Class not set</td></tr>";return"<tr><td class=l>"+esc(x.name)+"</td><td>"+x.cls+"th</td><td class=l>"+cur.map(([k,en,ml,n])=>en+" "+((rv[k]||[]).length)+"/"+n).join(" · ")+"</td></tr>"});
+ $("rtab").innerHTML="<tr><th class=l>Name</th><th>Class</th><th class=l>Revision done</th></tr>"+(rows.join("")||"<tr><td colspan=3>No students yet.</td></tr>")}
+function rowsFor(M,g,c){const N=counts("x",M).n;return students.filter(s=>inG(s,c,g)).map(s=>({s,c:counts(s.id,M).c})).sort((a,b)=>(g?pc(b.c,N)-pc(a.c,N)||gpts(b.c)-gpts(a.c):pts(b.c)-pts(a.c)||b.c[1]-a.c[1])||rord(a.s,b.s))}
 function gridHTML(sid,editable,mk){
  const V=Vs(sid),t=now();mk=mk||mkey(t);const[y,mm]=mk.split("-").map(Number),m=mm-1,n=new Date(y,mm,0).getDate(),isCur=mk===mkey(t);
  let h="<tr><th>Day</th>"+NM.map(x=>"<th>"+x+"</th>").join("")+"</tr>";
@@ -141,7 +179,7 @@ function gridHTML(sid,editable,mk){
 function renderStudent(){
  const s=students.find(x=>x.id===me);if(!s){me=null;return render()}
  const g=isG(s),V=g?VG:VB;
- $("who").textContent=(g?"Girls":"Boys")+" division";$("hname").textContent="Hey "+s.name;$("hav").innerHTML=g?AV_G:AV_B;
+ $("who").textContent=(g?"Girls":"Boys")+" division";$("hname").textContent="Hey "+s.name;$("hav").innerHTML=g?AV_G:AV_B;$("hcls").textContent=s.cls?s.cls+"th Standard":"";$("homeView").classList.toggle("hide",view!=="home");$("revView").classList.toggle("hide",view!=="rev");if(view==="rev")renderRevision(s);
  const t=now(),k=dkey(t),c=curPrayer(),p=rec(me,k);
  $("clock").textContent=t.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" • "+pad(t.getHours())+":"+pad(t.getMinutes());
  $("now").innerHTML=NM.map((x,i)=>'<div class="pr'+(i===c?" cur":"")+'"><b>'+x+'</b><span class="t">'+times[i]+'</span><div class="ch">'+
@@ -151,23 +189,24 @@ function renderStudent(){
  $("stats").innerHTML=Object.keys(V).map(k=>'<div class="stat v'+k+'"><b>'+cc[k]+"</b>"+V[k][0]+"</div>").join("")+('<div class="stat" style="background:var(--g);color:#fff"><b>'+(g?gpts(cc):pts(cc))+"</b>Points</div>");
  $("stats").style.gridTemplateColumns="repeat("+(Object.keys(V).length+1)+",1fr)";
  $("grid").innerHTML=gridHTML(me,false);$("leg").innerHTML=leg(g);
- const cm=mkey(t),pm=mkey(new Date(t.getFullYear(),t.getMonth()-1,1)),a=winners[wid(g,cm)],b=winners[wid(g,pm)],ww=a?[cm,a]:b?[pm,b]:null;
+ const cm=mkey(t),pm=mkey(new Date(t.getFullYear(),t.getMonth()-1,1)),a=winners[wid(s.cls||0,g,cm)],b=winners[wid(s.cls||0,g,pm)],ww=a?[cm,a]:b?[pm,b]:null;
  $("win").innerHTML=ww?'<div class="card" style="background:#e8f0fb;border-color:#0b3c7d;text-align:center">🏆 '+mlabel(ww[0])+" Star of the Month: <b>"+esc(ww[1].name)+"</b></div>":"";
 }
 function renderAdmin(){
  const mo=$("amon");if(!mo.options.length){const t=now();let h="";for(let i=0;i<12;i++){const k=mkey(new Date(t.getFullYear(),t.getMonth()-i,1));h+='<option value="'+k+'">'+mlabel(k)+"</option>"}mo.innerHTML=h}
  if(!vm)vm=mo.value;else mo.value=vm;
  const M=vm,n=counts("x",M).n;let h="";
- [false,true].forEach(g=>{
-  const w=winners[wid(g,M)],rows=rowsFor(M,g);
-  h+='<h2 style="margin-top:14px">'+(g?"Girls":"Boys")+'</h2><div class="mut" style="margin:4px 0 6px;font-weight:600">'+(w?"🏆 "+mlabel(M)+" Star of the Month: "+esc(w.name):"No Star selected yet. Ranked by "+(g?GR:BR)+".")+"</div><table><tr><th>#</th><th class=l>Name</th>"+TH(g,n)+"<th>Star</th></tr>";
-  rows.forEach((r,i)=>{const isW=w&&w.sid===r.s.id;h+="<tr"+(isW?' style="background:#e8f0fb"':"")+"><td>"+(i+1)+"</td><td class=l>"+esc(r.s.name)+(isW?" 🏆":"")+"</td>"+TD(g,r.c,n)+'<td><button data-w="'+r.s.id+'" data-g="'+(g?1:0)+'">'+(isW?"Remove":"★ Select")+"</button></td></tr>"});
+ GRPS().forEach(([c,g])=>{
+  const w=winners[wid(c,g,M)],rows=rowsFor(M,g,c);
+  h+='<h2 style="margin-top:14px">'+gl(c,g)+'</h2><div class="mut" style="margin:4px 0 6px;font-weight:600">'+(w?"🏆 "+mlabel(M)+" Star of the Month: "+esc(w.name):"No Star selected yet. Ranked by "+(g?GR:BR)+".")+"</div><table><tr><th>#</th><th class=l>Name</th>"+TH(g,n)+"<th>Star</th></tr>";
+  rows.forEach((r,i)=>{const isW=w&&w.sid===r.s.id;h+="<tr"+(isW?' style="background:#e8f0fb"':"")+"><td>"+(i+1)+"</td><td class=l>"+esc(r.s.name)+(isW?" 🏆":"")+"</td>"+TD(g,r.c,n)+'<td><button data-w="'+r.s.id+'" data-g="'+(g?1:0)+'" data-c="'+c+'">'+(isW?"Remove":"★ Select")+"</button></td></tr>"});
   if(!rows.length)h+='<tr><td colspan="8">No students yet.</td></tr>';
   h+="</table>"});
  $("sum").innerHTML=h;
  $("pdf").classList.toggle("hide",!dl);$("dpdf").classList.toggle("hide",!dl);renderContacts();
  const sel=$("asel"),v=sel.value;sel.innerHTML=grp();if(v)sel.value=v;
  if(document.activeElement!==$("ren"))$("ren").value=(students.find(x=>x.id===sel.value)||{}).name||"";
+ if(document.activeElement!==$("acl"))$("acl").value=String((students.find(x=>x.id===sel.value)||{}).cls||"");
  const sg=isG(sel.value),SV=sg?VG:VB;
  $("agrid").innerHTML=sel.value?gridHTML(sel.value,true,M):"";$("aleg").innerHTML=leg(sg);
  $("cyc").textContent="Tap a cell to cycle: "+Object.keys(SV).map(x=>SV[x][0]).join(" → ")+" → Empty.";
@@ -176,27 +215,28 @@ function renderAdmin(){
 const waLink=(ph,pa,ch)=>{let d=String(ph||"").replace(/\D/g,"");if(d.length===10)d="91"+d;return"https://wa.me/"+d+"?text="+encodeURIComponent("Assalamu Alaikum "+pa+", a reminder to record "+ch+"'s prayers for today in the Jamaat Prayer Record app."+(auth.link?" "+auth.link:""))};
 function renderContacts(){
  const list=students.filter(x=>parentsM[x.id]);
- let h="<tr><th class=l>Child</th><th class=l>Parent</th><th>Phone</th><th>Place</th><th>Remind</th></tr>";
- list.forEach(x=>{const p=parentsM[x.id];h+="<tr><td class=l>"+esc(x.name)+"</td><td class=l>"+esc(p.parent)+"</td><td>"+esc(p.phone)+"</td><td>"+esc(p.place)+'</td><td><a class="lnk" target="_blank" rel="noopener" href="'+waLink(p.phone,p.parent,x.name)+'">WhatsApp</a></td></tr>'});
+ let h="<tr><th class=l>Child</th><th class=l>Parent</th><th>Phone</th><th>Class</th><th>Place</th><th>Remind</th></tr>";
+ list.forEach(x=>{const p=parentsM[x.id];h+="<tr><td class=l>"+esc(x.name)+"</td><td class=l>"+esc(p.parent)+"</td><td>"+esc(p.phone)+"</td><td>"+(x.cls?x.cls+"th":"-")+"</td><td>"+esc(p.place)+'</td><td><a class="lnk" target="_blank" rel="noopener" href="'+waLink(p.phone,p.parent,x.name)+'">WhatsApp</a></td></tr>'});
  if(!list.length)h="<tr><td>No parents have registered yet.</td></tr>";
  $("ptab").innerHTML=h;
  const sel=$("psel"),v=sel.value;sel.innerHTML=list.map(x=>'<option value="'+x.id+'">'+esc(x.name)+"</option>").join("");if(v)sel.value=v;
  const p=parentsM[sel.value]||{};if(![$("ep"),$("eph"),$("epl")].includes(document.activeElement)){$("ep").value=p.parent||"";$("eph").value=p.phone||"";$("epl").value=p.place||""}
 }
 function render(){
- const sel=$("sel"),v=sel.value;sel.innerHTML=grp();if(v)sel.value=v;
- const need=!regd&&!me;$("reg").classList.toggle("hide",!need);$("login").classList.toggle("hide",!!me||need);{const rc=$("rc"),rv=rc.value;rc.innerHTML=grp();if(rv)rc.value=rv}$("mine").classList.toggle("hide",!me);
+ renderTop();const sel=$("sel"),v=sel.value;sel.innerHTML=grp();if(v)sel.value=v;
+ $("mbtn").classList.toggle("hide",!me);if(!me)$("menu").classList.add("hide");const need=!regd&&!me;$("reg").classList.toggle("hide",!need);$("login").classList.toggle("hide",!!me||need);{const rc=$("rc"),rv=rc.value;rc.innerHTML=grp();if(rv)rc.value=rv}$("mine").classList.toggle("hide",!me);
  document.body.classList.toggle("g",!!me&&isG(me));
  if(!students.length&&!me)$("lerr").textContent="No students added yet (the admin must add them).";
  if(me)renderStudent();
- $("alogin").classList.toggle("hide",adminOK);$("admIn").classList.toggle("hide",!adminOK);if(adminOK)renderAdmin();
+ $("alogin").classList.toggle("hide",adminOK);$("admIn").classList.toggle("hide",!adminOK);if(adminOK){renderAdmin();renderDateEdit();renderRevAdmin()}
 }
 function show(w){$("stu").classList.toggle("hide",w!=="s");$("adm").classList.toggle("hide",w!=="a");$("tS").classList.toggle("on",w==="s");$("tA").classList.toggle("on",w==="a")}
 $("pchk").onchange=()=>{$("pgo").disabled=!$("pchk").checked};
 $("pgo").onclick=()=>{if($("pchk").checked)$("pledge").classList.add("hide")};
 $("tS").onclick=()=>show("s");$("tA").onclick=()=>show("a");
-$("go").onclick=()=>{const s=students.find(x=>x.id===$("sel").value);if(s&&auth.pin===$("pin").value.trim()){me=s.id;$("pin").value="";$("lerr").textContent="";render()}else $("lerr").textContent="Incorrect password."};
-$("out").onclick=()=>{me=null;render()};
+$("go").onclick=()=>{const s=students.find(x=>x.id===$("sel").value);if(s&&auth.pin===$("pin").value.trim()){me=s.id;view="home";$("pin").value="";$("lerr").textContent="";render();showWinPop()}else $("lerr").textContent="Incorrect password."};
+$("out").onclick=()=>{me=null;$("menu").classList.add("hide");render()};
+$("mOut").onclick=()=>{me=null;$("menu").classList.add("hide");render()};
 $("now").onclick=e=>{const d=e.target.dataset;if(!d||d.t===undefined)return;const i=+d.t,k=dkey(now()),p=rec(me,k);if(p[i])return;p[i]=+d.v;save(me,k,p)};
 $("agrid").onclick=e=>{const d=e.target.dataset;if(!d||!d.k)return;const sid=$("asel").value,p=rec(sid,d.k);p[+d.i]=(p[+d.i]+1)%(Object.keys(Vs(sid)).length+1);save(sid,d.k,p)};
 $("asel").onchange=renderAdmin;
@@ -204,33 +244,44 @@ $("psel").onchange=renderContacts;
 $("epS").onclick=async()=>{const id=$("psel").value;if(!id)return;try{await C("parents").doc(id).update({parent:$("ep").value.trim(),phone:$("eph").value.trim(),place:$("epl").value.trim()})}catch(e){alert("Failed")}};
 let cArm=null;
 $("epD").onclick=async()=>{const id=$("psel").value;if(!id)return;if(cArm!==id){cArm=id;$("epD").textContent="Tap again to delete";setTimeout(()=>{cArm=null;$("epD").textContent="Delete contact"},4000);return}cArm=null;$("epD").textContent="Delete contact";try{await C("parents").doc(id).delete()}catch(e){alert("Failed")}};
-$("rgo").onclick=async()=>{const p=$("rp").value.trim(),sid=$("rc").value,ph=$("rph").value.replace(/[^0-9+]/g,""),pl=$("rpl").value.trim(),x=students.find(q=>q.id===sid);
- if(!p||!x||ph.replace(/\D/g,"").length<10||!pl){$("rerr").textContent="Please fill in all four details (the phone number needs at least 10 digits).";return}
- try{await C("parents").doc(sid).set({sid,child:x.name,parent:p,phone:ph,place:pl,at:Date.now()});regd=true;try{localStorage.setItem("reg_all","1")}catch(e){}$("rerr").textContent="";render();$("sel").value=sid}catch(e){$("rerr").textContent="Could not save. Please try again."}};
+$("rgo").onclick=async()=>{const p=$("rp").value.trim(),sid=$("rc").value,cl=$("rcl").value,ph=$("rph").value.replace(/[^0-9+]/g,""),pl=$("rpl").value.trim(),x=students.find(q=>q.id===sid);
+ if(!p||!x||!cl||ph.replace(/\D/g,"").length<10||!pl){$("rerr").textContent="Please fill in all five details (the phone number needs at least 10 digits).";return}
+ try{await C("parents").doc(sid).set({sid,child:x.name,parent:p,phone:ph,place:pl,cls:+cl,at:Date.now()});await C("students").doc(sid).update({cls:+cl});regd=true;try{localStorage.setItem("reg_all","1")}catch(e){}$("rerr").textContent="";render();$("sel").value=sid}catch(e){$("rerr").textContent="Could not save. Please try again."}};
 async function toPdf(html,fn){const rep=$("rep");rep.innerHTML=html;try{const cv=await html2canvas(rep,{scale:2,backgroundColor:"#ffffff"}),img=cv.toDataURL("image/jpeg",.92),pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),H=cv.height*210/cv.width;for(let y=0;y<H;y+=297){if(y)pdf.addPage();pdf.addImage(img,"JPEG",0,-y,210,H)}await dl.save({filename:fn,data:pdf.output("blob")})}catch(er){alert("Could not create the PDF.")}}
 const pdfHead=(t,sub)=>'<div style="text-align:center;border-bottom:3px solid #1558b0;padding-bottom:10px"><div style="letter-spacing:.14em;font-size:12px;color:#1558b0">RAULATHUL ULOOM MADRASSA, THURUTHI</div><div style="font-size:20px;font-weight:700;margin-top:4px">'+t+"</div>"+(sub?'<div style="margin-top:4px">'+sub+"</div>":"")+"</div>";
 $("dpdf").onclick=()=>{const day=$("dday").value;if(!day)return;const lbl=new Date(day+"T00:00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});let h=pdfHead("Jamaat Prayer Record — Daily Report",lbl);
- [false,true].forEach(g=>{const V=g?VG:VB,L=students.filter(s=>isG(s)===g).sort(rord),tot=p=>p.reduce((a,v)=>a+((g?PTSG:PTS)[v]||0),0);
-  h+='<h2 style="margin:16px 0 6px">'+(g?"Girls":"Boys")+"</h2><table><tr><th>#</th><th class=l>Name</th>"+NM.map(x=>"<th>"+x+"</th>").join("")+"<th>"+"Points"+"</th></tr>"+L.map((x,i)=>{const p=rec(x.id,day);return"<tr><td>"+(i+1)+"</td><td class=l>"+esc(x.name)+"</td>"+p.map(v=>'<td class="c'+v+'">'+(v?V[v][1]:"–")+"</td>").join("")+"<td><b>"+tot(p)+"</b></td></tr>"}).join("")+"</table>"});
+ GRPS().forEach(([c,g])=>{const V=g?VG:VB,L=students.filter(s=>inG(s,c,g)).sort(rord),tot=p=>p.reduce((a,v)=>a+((g?PTSG:PTS)[v]||0),0);
+  h+='<h2 style="margin:16px 0 6px">'+gl(c,g)+"</h2><table><tr><th>#</th><th class=l>Name</th>"+NM.map(x=>"<th>"+x+"</th>").join("")+"<th>"+"Points"+"</th></tr>"+L.map((x,i)=>{const p=rec(x.id,day);return"<tr><td>"+(i+1)+"</td><td class=l>"+esc(x.name)+"</td>"+p.map(v=>'<td class="c'+v+'">'+(v?V[v][1]:"–")+"</td>").join("")+"<td><b>"+tot(p)+"</b></td></tr>"}).join("")+"</table>"});
  toPdf(h,"daily-"+day+".pdf")};
 $("pdf").onclick=()=>{const M=vm,n=counts("x",M).n;let h=pdfHead("Jamaat Prayer Record — "+mlabel(M));
- [false,true].forEach(g=>{const w=winners[wid(g,M)];
-  h+='<h2 style="margin:16px 0 6px">'+(g?"Girls":"Boys")+"</h2>"+(w?'<div style="margin:6px 0;padding:8px;border:2px solid #0b3c7d;background:#e8f0fb;text-align:center">🏆 Star of the Month: <b>'+esc(w.name)+"</b></div>":"")+"<table><tr><th>#</th><th class=l>Name</th>"+TH(g,n)+"</tr>"+rowsFor(M,g).map((r,i)=>"<tr><td>"+(i+1)+"</td><td class=l>"+esc(r.s.name)+"</td>"+TD(g,r.c,n)+"</tr>").join("")+"</table>"});
+ GRPS().forEach(([c,g])=>{const w=winners[wid(c,g,M)];
+  h+='<h2 style="margin:16px 0 6px">'+gl(c,g)+"</h2>"+(w?'<div style="margin:6px 0;padding:8px;border:2px solid #0b3c7d;background:#e8f0fb;text-align:center">🏆 Star of the Month: <b>'+esc(w.name)+"</b></div>":"")+"<table><tr><th>#</th><th class=l>Name</th>"+TH(g,n)+"</tr>"+rowsFor(M,g,c).map((r,i)=>"<tr><td>"+(i+1)+"</td><td class=l>"+esc(r.s.name)+"</td>"+TD(g,r.c,n)+"</tr>").join("")+"</table>"});
  toPdf(h,"prayer-record-"+M+".pdf")};
 $("amon").onchange=()=>{vm=$("amon").value;renderAdmin()};
-$("sum").onclick=async e=>{const d=e.target.dataset;if(!d||!d.w)return;const g=d.g==="1",ref=P("winners/"+wid(g,vm)),w=winners[wid(g,vm)];try{if(w&&w.sid===d.w)await ref.delete();else await ref.set({sid:d.w,name:(students.find(x=>x.id===d.w)||{}).name||""})}catch(er){alert("Failed")}};
+$("sum").onclick=async e=>{const d=e.target.dataset;if(!d||!d.w)return;const g=d.g==="1",c=+d.c,ref=P("winners/"+wid(c,g,vm)),w=winners[wid(c,g,vm)];try{if(w&&w.sid===d.w)await ref.delete();else await ref.set({sid:d.w,name:(students.find(x=>x.id===d.w)||{}).name||""})}catch(er){alert("Failed")}};
 $("ago").onclick=()=>{if($("apw").value===auth.admin){adminOK=true;$("apw").value="";$("aerr").textContent="";render()}else $("aerr").textContent="Incorrect password."};
 $("saveA").onclick=async()=>{const pin=$("cpin").value.trim(),admin=$("cadm").value.trim();if(!pin||!admin)return alert("Enter both");try{await P("settings/auth").set({pin,admin,link:$("clink").value.trim()});alert("Saved")}catch(e){alert("Failed")}};
-$("addS").onclick=async()=>{const rd=id=>$(id).value.split("\n").map(x=>x.trim()).filter(Boolean);let o=students.reduce((m,x)=>Math.max(m,x.ord||0),0);try{for(const[g,id]of[["B","nb"],["G","ng"]])for(const name of rd(id))await C("students").add({name,g,ord:++o});$("nb").value="";$("ng").value=""}catch(e){alert("Failed")}};
+$("addS").onclick=async()=>{const rd=id=>$(id).value.split("\n").map(x=>x.trim()).filter(Boolean);let o=students.reduce((m,x)=>Math.max(m,x.ord||0),0);try{for(const[g,id]of[["B","nb"],["G","ng"]])for(const name of rd(id))await C("students").add({name,g,ord:++o,cls:$("acls").value?+$("acls").value:0});$("nb").value="";$("ng").value=""}catch(e){alert("Failed")}};
 let dArm=null;
 $("delS").onclick=async()=>{const id=$("asel").value,x=students.find(q=>q.id===id);if(!x)return;if(dArm!==id){dArm=id;$("delS").textContent="Tap again to remove "+x.name;setTimeout(()=>{dArm=null;$("delS").textContent="Remove student"},4000);return}dArm=null;$("delS").textContent="Remove student";try{await P("students/"+id).delete()}catch(e){alert("Failed")}};
-$("renS").onclick=async()=>{const id=$("asel").value,n=$("ren").value.trim();if(!id||!n)return;try{await P("students/"+id).update({name:n})}catch(e){alert("Failed")}};
+$("renS").onclick=async()=>{const id=$("asel").value,n=$("ren").value.trim();if(!id||!n)return;try{await P("students/"+id).update({name:n,cls:$("acl").value?+$("acl").value:0})}catch(e){alert("Failed")}};
 $("saveT").onclick=async()=>{const t=NM.map((x,i)=>$("ti"+i).value);try{await P("settings/times").set({t});alert("Saved")}catch(e){alert("Failed")}};
+$("mbtn").onclick=e=>{e.stopPropagation();$("menu").classList.toggle("hide")};
+$("mHome").onclick=()=>{view="home";$("menu").classList.add("hide");render()};
+$("mRev").onclick=()=>{view="rev";$("menu").classList.add("hide");render()};
+document.addEventListener("click",()=>$("menu").classList.add("hide"));
+$("winx").onclick=()=>$("winpop").classList.add("hide");
+$("revbody").onclick=async e=>{const bt=e.target.closest("button"),d=bt&&bt.dataset;if(!d||!me)return;
+ try{if(d.cls){await C("students").doc(me).update({cls:+d.cls});return}
+  if(!d.sub)return;const cur=revM[me]||{},arr=(cur[d.sub]||[]).slice(),n=+d.n,i=arr.indexOf(n);if(i>=0)arr.splice(i,1);else arr.push(n);
+  await C("revision").doc(me).set(Object.assign({},cur,{[d.sub]:arr.sort((a,b)=>a-b)}))}catch(er){alert("Could not save.")}};
+$("edate").onchange=renderDateEdit;
+$("dtab").onclick=e=>{const d=e.target.dataset;if(!d||!d.s)return;const day=$("edate").value;if(!day)return;const p=rec(d.s,day);p[+d.i]=(p[+d.i]+1)%(Object.keys(Vs(d.s)).length+1);save(d.s,day,p)};
 setInterval(()=>{if(me)renderStudent()},30000);
 dl={save:async({filename,data})=>{const a=document.createElement("a");a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove()}};
 try{if(!/PASTE_HERE/.test(firebaseConfig.apiKey)){firebase.initializeApp(firebaseConfig);db=firebase.firestore()}}catch(e){}
 try{regd=localStorage.getItem("reg_all")==="1"}catch(e){regd=false}
-$("dday").value=dkey(now());
+$("dday").value=dkey(now());$("edate").value=dkey(now());
 show("s");render();
 if(!db){setMsg("Cannot connect to the database. Check the Firebase setup in the README.")}
 else{
@@ -240,6 +291,7 @@ else{
   C("students").onSnapshot(s=>{clearTimeout(to);setMsg("");students=s.docs.map(d=>({id:d.id,...d.data()})).sort(rord);render()});
   C("ticks").onSnapshot(s=>{ticks={};s.docs.forEach(d=>ticks[d.id]=d.data());render()});
   C("winners").onSnapshot(s=>{winners={};s.docs.forEach(d=>winners[d.id]=d.data());render()});
+  C("revision").onSnapshot(s=>{revM={};s.docs.forEach(d=>revM[d.id]=d.data());render()});
   C("parents").onSnapshot(s=>{parentsM={};s.docs.forEach(d=>parentsM[d.id]=d.data());render()});
   P("settings/auth").onSnapshot(d=>{if(d.exists)auth={...auth,...d.data()};$("cpin").value=auth.pin;$("cadm").value=auth.admin;$("clink").value=auth.link||""});
   P("settings/times").onSnapshot(d=>{if(d.exists&&d.data().t){times=d.data().t;$("times").innerHTML="";render()}});
